@@ -3,6 +3,7 @@
 ## Important Links
 
 [GDELT Via Google BigQuery](https://console.cloud.google.com/marketplace/details/the-gdelt-project/gdelt-2-events?filter=solution-type:dataset&id=a41570ce-2ee5-444c-80d8-1dd6ee6602ad&project=gdelt-515204)
+With GDelt, we get events as reported by the news and their time and place.
 
 ## Ideas
 
