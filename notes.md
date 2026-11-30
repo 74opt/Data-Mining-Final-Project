@@ -5,6 +5,9 @@
 [GDELT Via Google BigQuery](https://console.cloud.google.com/marketplace/details/the-gdelt-project/gdelt-2-events?filter=solution-type:dataset&id=a41570ce-2ee5-444c-80d8-1dd6ee6602ad&project=gdelt-515204)
 With GDelt, we get events as reported by the news and their time and place.
 
+[API 1.0](https://blog.gdeltproject.org/announcing-the-gdelt-full-text-search-api/)
+[API 2.0](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/)
+
 ## Ideas
 
 - American news outlets and how events have swayed political opinion (quantified by voting (tentative))
