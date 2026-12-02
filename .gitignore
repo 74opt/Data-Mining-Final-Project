@@ -2,6 +2,7 @@
 master.txt
 ./Test CSV/20261119171500.gkg.csv
 ./Test CSV/20261119171500.gkg.csv.zip
+big-data/
 
 # venv folders
 bin/
