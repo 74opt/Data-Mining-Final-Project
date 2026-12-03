@@ -1,5 +1,8 @@
+# To use this file, import the file then call the main funtion:
+# from scraper import main
+# df_scraped = main("data/20261202_gdelt_us.csv", "optional parent dir path")
+
 import pandas as pd
-import textwrap
 import trafilatura
 from urllib.parse import urlparse
 from curl_cffi import requests
@@ -20,7 +23,7 @@ JUNK_PHRASES = (
     "photo by",                     "image credit",                 "published:",
     "updated:",                     "last updated",                 "all rights reserved",
     "copyright",                    "for subscribers",              "click here",
-    "let us know.",
+    "let us know",
 )
 
 END_PHRASES = (
@@ -76,7 +79,6 @@ def scrape_text(urls):
                     url=resp.url,
                     target_language="en",
                     with_metadata=True,
-                    # favor_recall=True,
                     favor_precision=True,
                     include_comments=False,
                     include_tables=False,
@@ -93,8 +95,6 @@ def scrape_text(urls):
                 clean_title = " ".join(title.split())
                 clean_lines = clean_line(doc.text)
                 clean_text = " ".join(clean_lines)
-
-                # results.loc[len(results)] = [clean_title, resp.url, clean_text]
                 rows.append({"title": clean_title, "url": resp.url, "text": clean_text})
 
             except Exception:
@@ -102,14 +102,21 @@ def scrape_text(urls):
 
     results = pd.DataFrame(rows)
 
-    # Dropping duplicates by title, assuming the actual article has be archived
+    # Dropping duplicates by title, assuming the actual article has be archived and redircts to the same link
     results = results.drop_duplicates(subset=["title"], keep=False)
     return results
 
-def main(file):
+def main(file, out_dir="./scraped_texts"):
     df = pd.read_csv(file)
     name = Path(file).stem
     urls = filter_data(df)
     results = scrape_text(urls)
-    results.to_csv(f"./scraped_texts/{name}_scraped.csv", index=False)
+
+    # Only for use to saving the file to a different directory other than scraped_texts
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    save_file = out_path / f"{name}_scraped.csv"
+    results.to_csv(save_file, index=False)
+    print(f"Saved {len(results)} articles to {save_file}")
     return results
