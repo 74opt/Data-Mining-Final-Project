@@ -1,52 +1,103 @@
 state,abbr,year,democratic_nominee,democratic_pct,republican_nominee,republican_pct,margin_dem_minus_rep
-Alabama,AL,2020,Joe Biden,36.57,Donald Trump,62.03,-25.46
-Alaska,AK,2020,Joe Biden,42.77,Donald Trump,52.83,-10.06
-Arizona,AZ,2020,Joe Biden,49.36,Donald Trump,49.06,0.3
-Arkansas,AR,2020,Joe Biden,34.78,Donald Trump,62.4,-27.62
-California,CA,2020,Joe Biden,63.48,Donald Trump,34.32,29.16
-Colorado,CO,2020,Joe Biden,55.4,Donald Trump,41.9,13.5
-Connecticut,CT,2020,Joe Biden,59.26,Donald Trump,39.19,20.07
-Delaware,DE,2020,Joe Biden,58.74,Donald Trump,39.77,18.97
-District of Columbia,DC,2020,Joe Biden,92.15,Donald Trump,5.4,86.75
-Florida,FL,2020,Joe Biden,47.86,Donald Trump,51.22,-3.36
-Georgia,GA,2020,Joe Biden,49.47,Donald Trump,49.24,0.23
-Hawaii,HI,2020,Joe Biden,63.73,Donald Trump,34.27,29.46
-Idaho,ID,2020,Joe Biden,33.07,Donald Trump,63.84,-30.77
-Illinois,IL,2020,Joe Biden,57.54,Donald Trump,40.55,16.99
-Indiana,IN,2020,Joe Biden,40.96,Donald Trump,57.03,-16.07
-Iowa,IA,2020,Joe Biden,44.89,Donald Trump,53.09,-8.2
-Kansas,KS,2020,Joe Biden,41.51,Donald Trump,56.14,-14.63
-Kentucky,KY,2020,Joe Biden,36.15,Donald Trump,62.09,-25.94
-Louisiana,LA,2020,Joe Biden,39.85,Donald Trump,58.46,-18.61
-Maine,ME,2020,Joe Biden,53.09,Donald Trump,44.02,9.07
-Maryland,MD,2020,Joe Biden,65.36,Donald Trump,32.15,33.21
-Massachusetts,MA,2020,Joe Biden,65.6,Donald Trump,32.14,33.46
-Michigan,MI,2020,Joe Biden,50.62,Donald Trump,47.84,2.78
-Minnesota,MN,2020,Joe Biden,52.4,Donald Trump,45.28,7.12
-Mississippi,MS,2020,Joe Biden,41.06,Donald Trump,57.6,-16.54
-Missouri,MO,2020,Joe Biden,41.41,Donald Trump,56.8,-15.39
-Montana,MT,2020,Joe Biden,40.55,Donald Trump,56.92,-16.37
-Nebraska,NE,2020,Joe Biden,39.17,Donald Trump,58.22,-19.05
-Nevada,NV,2020,Joe Biden,50.06,Donald Trump,47.67,2.39
-New Hampshire,NH,2020,Joe Biden,52.71,Donald Trump,45.36,7.35
-New Jersey,NJ,2020,Joe Biden,57.33,Donald Trump,41.4,15.93
-New Mexico,NM,2020,Joe Biden,54.29,Donald Trump,43.5,10.79
-New York,NY,2020,Joe Biden,60.87,Donald Trump,37.74,23.13
-North Carolina,NC,2020,Joe Biden,48.59,Donald Trump,49.93,-1.34
-North Dakota,ND,2020,Joe Biden,31.78,Donald Trump,65.12,-33.34
-Ohio,OH,2020,Joe Biden,45.24,Donald Trump,53.27,-8.03
-Oklahoma,OK,2020,Joe Biden,32.29,Donald Trump,65.37,-33.08
-Oregon,OR,2020,Joe Biden,56.45,Donald Trump,40.37,16.08
-Pennsylvania,PA,2020,Joe Biden,49.85,Donald Trump,48.69,1.16
-Rhode Island,RI,2020,Joe Biden,59.39,Donald Trump,38.61,20.78
-South Carolina,SC,2020,Joe Biden,43.43,Donald Trump,55.11,-11.68
-South Dakota,SD,2020,Joe Biden,35.61,Donald Trump,61.77,-26.16
-Tennessee,TN,2020,Joe Biden,37.45,Donald Trump,60.66,-23.21
-Texas,TX,2020,Joe Biden,46.48,Donald Trump,52.06,-5.58
-Utah,UT,2020,Joe Biden,37.65,Donald Trump,58.13,-20.48
-Vermont,VT,2020,Joe Biden,66.09,Donald Trump,30.67,35.42
-Virginia,VA,2020,Joe Biden,54.11,Donald Trump,44.0,10.11
-Washington,WA,2020,Joe Biden,57.97,Donald Trump,38.77,19.2
-West Virginia,WV,2020,Joe Biden,29.69,Donald Trump,68.62,-38.93
-Wisconsin,WI,2020,Joe Biden,49.45,Donald Trump,48.82,0.63
-Wyoming,WY,2020,Joe Biden,26.55,Donald Trump,69.94,-43.39
+Alabama,AL,2016,Hillary Clinton,34.36,Donald Trump,62.08,-27.72
+Alabama,AL,2012,Barack Obama,38.36,Mitt Romney,60.55,-22.19
+Alaska,AK,2016,Hillary Clinton,36.55,Donald Trump,51.28,-14.73
+Alaska,AK,2012,Barack Obama,40.81,Mitt Romney,54.8,-13.99
+Arizona,AZ,2016,Hillary Clinton,45.13,Donald Trump,48.67,-3.54
+Arizona,AZ,2012,Barack Obama,44.59,Mitt Romney,53.65,-9.06
+Arkansas,AR,2016,Hillary Clinton,33.65,Donald Trump,60.57,-26.92
+Arkansas,AR,2012,Barack Obama,36.88,Mitt Romney,60.57,-23.69
+California,CA,2016,Hillary Clinton,61.73,Donald Trump,31.62,30.11
+California,CA,2012,Barack Obama,60.24,Mitt Romney,37.12,23.12
+Colorado,CO,2016,Hillary Clinton,48.16,Donald Trump,43.25,4.91
+Colorado,CO,2012,Barack Obama,51.49,Mitt Romney,46.13,5.36
+Connecticut,CT,2016,Hillary Clinton,54.57,Donald Trump,40.93,13.64
+Connecticut,CT,2012,Barack Obama,58.06,Mitt Romney,40.73,17.33
+Delaware,DE,2016,Hillary Clinton,53.09,Donald Trump,41.71,11.38
+Delaware,DE,2012,Barack Obama,58.61,Mitt Romney,39.98,18.63
+District of Columbia,DC,2016,Hillary Clinton,90.86,Donald Trump,4.09,86.77
+District of Columbia,DC,2012,Barack Obama,90.91,Mitt Romney,7.28,83.63
+Florida,FL,2016,Hillary Clinton,47.82,Donald Trump,49.02,-1.2
+Florida,FL,2012,Barack Obama,50.01,Mitt Romney,49.13,0.88
+Georgia,GA,2016,Hillary Clinton,45.64,Donald Trump,50.77,-5.13
+Georgia,GA,2012,Barack Obama,45.48,Mitt Romney,53.3,-7.82
+Hawaii,HI,2016,Hillary Clinton,62.22,Donald Trump,30.04,32.18
+Hawaii,HI,2012,Barack Obama,70.55,Mitt Romney,27.84,42.71
+Idaho,ID,2016,Hillary Clinton,27.49,Donald Trump,59.26,-31.77
+Idaho,ID,2012,Barack Obama,32.62,Mitt Romney,64.53,-31.91
+Illinois,IL,2016,Hillary Clinton,55.83,Donald Trump,38.76,17.07
+Illinois,IL,2012,Barack Obama,57.6,Mitt Romney,40.73,16.87
+Indiana,IN,2016,Hillary Clinton,37.77,Donald Trump,56.94,-19.17
+Indiana,IN,2012,Barack Obama,43.93,Mitt Romney,54.13,-10.2
+Iowa,IA,2016,Hillary Clinton,41.74,Donald Trump,51.15,-9.41
+Iowa,IA,2012,Barack Obama,51.99,Mitt Romney,46.18,5.81
+Kansas,KS,2016,Hillary Clinton,36.05,Donald Trump,56.65,-20.6
+Kansas,KS,2012,Barack Obama,37.99,Mitt Romney,59.71,-21.72
+Kentucky,KY,2016,Hillary Clinton,32.68,Donald Trump,62.52,-29.84
+Kentucky,KY,2012,Barack Obama,37.8,Mitt Romney,60.49,-22.69
+Louisiana,LA,2016,Hillary Clinton,38.45,Donald Trump,58.09,-19.64
+Louisiana,LA,2012,Barack Obama,40.58,Mitt Romney,57.78,-17.2
+Maine,ME,2016,Hillary Clinton,47.83,Donald Trump,44.87,2.96
+Maine,ME,2012,Barack Obama,56.27,Mitt Romney,40.98,15.29
+Maryland,MD,2016,Hillary Clinton,60.33,Donald Trump,33.91,26.42
+Maryland,MD,2012,Barack Obama,61.97,Mitt Romney,35.9,26.07
+Massachusetts,MA,2016,Hillary Clinton,60.01,Donald Trump,32.81,27.2
+Massachusetts,MA,2012,Barack Obama,60.65,Mitt Romney,37.51,23.14
+Michigan,MI,2016,Hillary Clinton,47.27,Donald Trump,47.5,-0.23
+Michigan,MI,2012,Barack Obama,54.21,Mitt Romney,44.71,9.5
+Minnesota,MN,2016,Hillary Clinton,46.44,Donald Trump,44.92,1.52
+Minnesota,MN,2012,Barack Obama,52.65,Mitt Romney,44.96,7.69
+Mississippi,MS,2016,Hillary Clinton,40.11,Donald Trump,57.94,-17.83
+Mississippi,MS,2012,Barack Obama,43.79,Mitt Romney,55.29,-11.5
+Missouri,MO,2016,Hillary Clinton,38.14,Donald Trump,56.77,-18.63
+Missouri,MO,2012,Barack Obama,44.38,Mitt Romney,53.76,-9.38
+Montana,MT,2016,Hillary Clinton,35.75,Donald Trump,56.17,-20.42
+Montana,MT,2012,Barack Obama,41.7,Mitt Romney,55.35,-13.65
+Nebraska,NE,2016,Hillary Clinton,33.7,Donald Trump,58.75,-25.05
+Nebraska,NE,2012,Barack Obama,38.03,Mitt Romney,59.8,-21.77
+Nevada,NV,2016,Hillary Clinton,47.92,Donald Trump,45.5,2.42
+Nevada,NV,2012,Barack Obama,52.36,Mitt Romney,45.68,6.68
+New Hampshire,NH,2016,Hillary Clinton,46.83,Donald Trump,46.46,0.37
+New Hampshire,NH,2012,Barack Obama,51.98,Mitt Romney,46.4,5.58
+New Jersey,NJ,2016,Hillary Clinton,55.45,Donald Trump,41.35,14.1
+New Jersey,NJ,2012,Barack Obama,58.38,Mitt Romney,40.59,17.79
+New Mexico,NM,2016,Hillary Clinton,48.26,Donald Trump,40.04,8.22
+New Mexico,NM,2012,Barack Obama,52.99,Mitt Romney,42.84,10.15
+New York,NY,2016,Hillary Clinton,59.01,Donald Trump,36.52,22.49
+New York,NY,2012,Barack Obama,63.35,Mitt Romney,35.17,28.18
+North Carolina,NC,2016,Hillary Clinton,46.17,Donald Trump,49.83,-3.66
+North Carolina,NC,2012,Barack Obama,48.35,Mitt Romney,50.39,-2.04
+North Dakota,ND,2016,Hillary Clinton,27.23,Donald Trump,62.96,-35.73
+North Dakota,ND,2012,Barack Obama,38.69,Mitt Romney,58.32,-19.63
+Ohio,OH,2016,Hillary Clinton,43.56,Donald Trump,51.69,-8.13
+Ohio,OH,2012,Barack Obama,50.67,Mitt Romney,47.69,2.98
+Oklahoma,OK,2016,Hillary Clinton,28.93,Donald Trump,65.32,-36.39
+Oklahoma,OK,2012,Barack Obama,33.23,Mitt Romney,66.77,-33.54
+Oregon,OR,2016,Hillary Clinton,50.07,Donald Trump,39.09,10.98
+Oregon,OR,2012,Barack Obama,54.24,Mitt Romney,42.15,12.09
+Pennsylvania,PA,2016,Hillary Clinton,47.46,Donald Trump,48.18,-0.72
+Pennsylvania,PA,2012,Barack Obama,51.97,Mitt Romney,46.59,5.38
+Rhode Island,RI,2016,Hillary Clinton,54.41,Donald Trump,38.9,15.51
+Rhode Island,RI,2012,Barack Obama,62.7,Mitt Romney,35.24,27.46
+South Carolina,SC,2016,Hillary Clinton,40.67,Donald Trump,54.94,-14.27
+South Carolina,SC,2012,Barack Obama,44.09,Mitt Romney,54.56,-10.47
+South Dakota,SD,2016,Hillary Clinton,31.74,Donald Trump,61.53,-29.79
+South Dakota,SD,2012,Barack Obama,39.87,Mitt Romney,57.89,-18.02
+Tennessee,TN,2016,Hillary Clinton,34.72,Donald Trump,60.72,-26.0
+Tennessee,TN,2012,Barack Obama,39.08,Mitt Romney,59.48,-20.4
+Texas,TX,2016,Hillary Clinton,43.24,Donald Trump,52.23,-8.99
+Texas,TX,2012,Barack Obama,41.38,Mitt Romney,57.17,-15.79
+Utah,UT,2016,Hillary Clinton,27.46,Donald Trump,45.54,-18.08
+Utah,UT,2012,Barack Obama,24.75,Mitt Romney,72.79,-48.04
+Vermont,VT,2016,Hillary Clinton,56.68,Donald Trump,30.27,26.41
+Vermont,VT,2012,Barack Obama,66.57,Mitt Romney,30.97,35.6
+Virginia,VA,2016,Hillary Clinton,49.73,Donald Trump,44.41,5.32
+Virginia,VA,2012,Barack Obama,51.16,Mitt Romney,47.28,3.88
+Washington,WA,2016,Hillary Clinton,52.54,Donald Trump,36.83,15.71
+Washington,WA,2012,Barack Obama,56.16,Mitt Romney,41.29,14.87
+West Virginia,WV,2016,Hillary Clinton,26.43,Donald Trump,68.5,-42.07
+West Virginia,WV,2012,Barack Obama,35.54,Mitt Romney,62.3,-26.76
+Wisconsin,WI,2016,Hillary Clinton,46.45,Donald Trump,47.22,-0.77
+Wisconsin,WI,2012,Barack Obama,52.83,Mitt Romney,45.89,6.94
+Wyoming,WY,2016,Hillary Clinton,21.88,Donald Trump,68.17,-46.29
+Wyoming,WY,2012,Barack Obama,27.82,Mitt Romney,68.64,-40.82

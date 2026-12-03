@@ -1,52 +1,103 @@
 state,abbr,year,democratic_nominee,democratic_pct,republican_nominee,republican_pct,margin_dem_minus_rep
 Alabama,AL,2024,Kamala Harris,34.1,Donald Trump,64.57,-30.47
+Alabama,AL,2020,Joe Biden,36.57,Donald Trump,62.03,-25.46
 Alaska,AK,2024,Kamala Harris,41.41,Donald Trump,54.54,-13.13
+Alaska,AK,2020,Joe Biden,42.77,Donald Trump,52.83,-10.06
 Arizona,AZ,2024,Kamala Harris,46.69,Donald Trump,52.22,-5.53
+Arizona,AZ,2020,Joe Biden,49.36,Donald Trump,49.06,0.3
 Arkansas,AR,2024,Kamala Harris,33.56,Donald Trump,64.2,-30.64
+Arkansas,AR,2020,Joe Biden,34.78,Donald Trump,62.4,-27.62
 California,CA,2024,Kamala Harris,58.47,Donald Trump,38.33,20.14
+California,CA,2020,Joe Biden,63.48,Donald Trump,34.32,29.16
 Colorado,CO,2024,Kamala Harris,54.13,Donald Trump,43.14,10.99
+Colorado,CO,2020,Joe Biden,55.4,Donald Trump,41.9,13.5
 Connecticut,CT,2024,Kamala Harris,56.4,Donald Trump,41.89,14.51
+Connecticut,CT,2020,Joe Biden,59.26,Donald Trump,39.19,20.07
 Delaware,DE,2024,Kamala Harris,56.49,Donald Trump,41.79,14.7
+Delaware,DE,2020,Joe Biden,58.74,Donald Trump,39.77,18.97
 District of Columbia,DC,2024,Kamala Harris,90.28,Donald Trump,6.47,83.81
+District of Columbia,DC,2020,Joe Biden,92.15,Donald Trump,5.4,86.75
 Florida,FL,2024,Kamala Harris,42.99,Donald Trump,56.09,-13.1
+Florida,FL,2020,Joe Biden,47.86,Donald Trump,51.22,-3.36
 Georgia,GA,2024,Kamala Harris,48.53,Donald Trump,50.72,-2.19
+Georgia,GA,2020,Joe Biden,49.47,Donald Trump,49.24,0.23
 Hawaii,HI,2024,Kamala Harris,60.59,Donald Trump,37.48,23.11
+Hawaii,HI,2020,Joe Biden,63.73,Donald Trump,34.27,29.46
 Idaho,ID,2024,Kamala Harris,30.38,Donald Trump,66.87,-36.49
+Idaho,ID,2020,Joe Biden,33.07,Donald Trump,63.84,-30.77
 Illinois,IL,2024,Kamala Harris,54.37,Donald Trump,43.47,10.9
+Illinois,IL,2020,Joe Biden,57.54,Donald Trump,40.55,16.99
 Indiana,IN,2024,Kamala Harris,39.62,Donald Trump,58.58,-18.96
+Indiana,IN,2020,Joe Biden,40.96,Donald Trump,57.03,-16.07
 Iowa,IA,2024,Kamala Harris,42.52,Donald Trump,55.73,-13.21
+Iowa,IA,2020,Joe Biden,44.89,Donald Trump,53.09,-8.2
 Kansas,KS,2024,Kamala Harris,41.04,Donald Trump,57.16,-16.12
+Kansas,KS,2020,Joe Biden,41.51,Donald Trump,56.14,-14.63
 Kentucky,KY,2024,Kamala Harris,33.94,Donald Trump,64.47,-30.53
+Kentucky,KY,2020,Joe Biden,36.15,Donald Trump,62.09,-25.94
 Louisiana,LA,2024,Kamala Harris,38.21,Donald Trump,60.22,-22.01
+Louisiana,LA,2020,Joe Biden,39.85,Donald Trump,58.46,-18.61
 Maine,ME,2024,Kamala Harris,52.4,Donald Trump,45.46,6.94
+Maine,ME,2020,Joe Biden,53.09,Donald Trump,44.02,9.07
 Maryland,MD,2024,Kamala Harris,62.62,Donald Trump,34.08,28.54
+Maryland,MD,2020,Joe Biden,65.36,Donald Trump,32.15,33.21
 Massachusetts,MA,2024,Kamala Harris,61.22,Donald Trump,36.02,25.2
+Massachusetts,MA,2020,Joe Biden,65.6,Donald Trump,32.14,33.46
 Michigan,MI,2024,Kamala Harris,48.31,Donald Trump,49.73,-1.42
+Michigan,MI,2020,Joe Biden,50.62,Donald Trump,47.84,2.78
 Minnesota,MN,2024,Kamala Harris,50.92,Donald Trump,46.68,4.24
+Minnesota,MN,2020,Joe Biden,52.4,Donald Trump,45.28,7.12
 Mississippi,MS,2024,Kamala Harris,38.0,Donald Trump,60.89,-22.89
+Mississippi,MS,2020,Joe Biden,41.06,Donald Trump,57.6,-16.54
 Missouri,MO,2024,Kamala Harris,40.08,Donald Trump,58.49,-18.41
+Missouri,MO,2020,Joe Biden,41.41,Donald Trump,56.8,-15.39
 Montana,MT,2024,Kamala Harris,38.46,Donald Trump,58.39,-19.93
+Montana,MT,2020,Joe Biden,40.55,Donald Trump,56.92,-16.37
 Nebraska,NE,2024,Kamala Harris,38.86,Donald Trump,59.32,-20.46
+Nebraska,NE,2020,Joe Biden,39.17,Donald Trump,58.22,-19.05
 Nevada,NV,2024,Kamala Harris,47.49,Donald Trump,50.59,-3.1
+Nevada,NV,2020,Joe Biden,50.06,Donald Trump,47.67,2.39
 New Hampshire,NH,2024,Kamala Harris,50.65,Donald Trump,47.87,2.78
+New Hampshire,NH,2020,Joe Biden,52.71,Donald Trump,45.36,7.35
 New Jersey,NJ,2024,Kamala Harris,51.97,Donald Trump,46.06,5.91
+New Jersey,NJ,2020,Joe Biden,57.33,Donald Trump,41.4,15.93
 New Mexico,NM,2024,Kamala Harris,51.85,Donald Trump,45.85,6.0
+New Mexico,NM,2020,Joe Biden,54.29,Donald Trump,43.5,10.79
 New York,NY,2024,Kamala Harris,55.91,Donald Trump,43.31,12.6
+New York,NY,2020,Joe Biden,60.87,Donald Trump,37.74,23.13
 North Carolina,NC,2024,Kamala Harris,47.65,Donald Trump,50.86,-3.21
+North Carolina,NC,2020,Joe Biden,48.59,Donald Trump,49.93,-1.34
 North Dakota,ND,2024,Kamala Harris,30.51,Donald Trump,66.96,-36.45
+North Dakota,ND,2020,Joe Biden,31.78,Donald Trump,65.12,-33.34
 Ohio,OH,2024,Kamala Harris,43.93,Donald Trump,55.14,-11.21
+Ohio,OH,2020,Joe Biden,45.24,Donald Trump,53.27,-8.03
 Oklahoma,OK,2024,Kamala Harris,31.9,Donald Trump,66.16,-34.26
+Oklahoma,OK,2020,Joe Biden,32.29,Donald Trump,65.37,-33.08
 Oregon,OR,2024,Kamala Harris,55.27,Donald Trump,40.97,14.3
+Oregon,OR,2020,Joe Biden,56.45,Donald Trump,40.37,16.08
 Pennsylvania,PA,2024,Kamala Harris,48.49,Donald Trump,50.2,-1.71
+Pennsylvania,PA,2020,Joe Biden,49.85,Donald Trump,48.69,1.16
 Rhode Island,RI,2024,Kamala Harris,55.54,Donald Trump,41.76,13.78
+Rhode Island,RI,2020,Joe Biden,59.39,Donald Trump,38.61,20.78
 South Carolina,SC,2024,Kamala Harris,40.36,Donald Trump,58.23,-17.87
+South Carolina,SC,2020,Joe Biden,43.43,Donald Trump,55.11,-11.68
 South Dakota,SD,2024,Kamala Harris,34.24,Donald Trump,63.43,-29.19
+South Dakota,SD,2020,Joe Biden,35.61,Donald Trump,61.77,-26.16
 Tennessee,TN,2024,Kamala Harris,34.47,Donald Trump,64.19,-29.72
+Tennessee,TN,2020,Joe Biden,37.45,Donald Trump,60.66,-23.21
 Texas,TX,2024,Kamala Harris,42.46,Donald Trump,56.14,-13.68
+Texas,TX,2020,Joe Biden,46.48,Donald Trump,52.06,-5.58
 Utah,UT,2024,Kamala Harris,37.79,Donald Trump,59.38,-21.59
+Utah,UT,2020,Joe Biden,37.65,Donald Trump,58.13,-20.48
 Vermont,VT,2024,Kamala Harris,63.83,Donald Trump,32.32,31.51
+Vermont,VT,2020,Joe Biden,66.09,Donald Trump,30.67,35.42
 Virginia,VA,2024,Kamala Harris,51.82,Donald Trump,46.06,5.76
+Virginia,VA,2020,Joe Biden,54.11,Donald Trump,44.0,10.11
 Washington,WA,2024,Kamala Harris,57.23,Donald Trump,39.01,18.22
+Washington,WA,2020,Joe Biden,57.97,Donald Trump,38.77,19.2
 West Virginia,WV,2024,Kamala Harris,28.1,Donald Trump,69.97,-41.87
+West Virginia,WV,2020,Joe Biden,29.69,Donald Trump,68.62,-38.93
 Wisconsin,WI,2024,Kamala Harris,48.74,Donald Trump,49.6,-0.86
+Wisconsin,WI,2020,Joe Biden,49.45,Donald Trump,48.82,0.63
 Wyoming,WY,2024,Kamala Harris,25.84,Donald Trump,71.6,-45.76
+Wyoming,WY,2020,Joe Biden,26.55,Donald Trump,69.94,-43.39
