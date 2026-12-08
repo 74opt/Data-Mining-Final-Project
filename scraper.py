@@ -1,12 +1,18 @@
-# To use this file, import the file then call the main funtion:
+# To use this file from other files, import the file then call the main funtion:
 # from scraper import main
-# df_scraped = main("data/20261202_gdelt_us.csv", "optional parent dir path")
+# df_scraped = main("news", "data/20261202_gdelt_us.csv", "optional parent dir path")
 
+# In terminal with specific output directory, else disregard --out-dir...:
+# python3 scraper.py speeches ./query_speeches/trump_speeches.csv --out-dir ./query_speeches
+# Output: Saved 67 articles to query_speeches/trump_speeches_scraped.csv
+
+import argparse
 import pandas as pd
 import trafilatura
 from urllib.parse import urlparse
 from curl_cffi import requests
 from pathlib import Path
+from tqdm.auto import tqdm
 
 BLOCK_PHRASES = (
     "you have been blocked",        "cloudflare ray id",            "just a moment...",
@@ -44,7 +50,9 @@ def filter_data(df):
         (df['Actor2Code'].str.contains('USA', na=False) & 
         df['Actor2Code'].str.contains('|'.join(pol_codes), na=False))
     ]
-    urls = df['SOURCEURL'].drop_duplicates(ignore_index=True)
+    urls = df[['SQLDATE', 'SOURCEURL']]
+    urls = urls.drop_duplicates(subset=['SOURCEURL'], ignore_index=True)
+    urls.columns = ['date', 'url']
     return urls
 
 def clean_line(lines):
@@ -60,10 +68,17 @@ def clean_line(lines):
 
 
 def scrape_text(urls):
+    pbar = tqdm(
+        zip(urls['date'], urls['url']),
+        total=len(urls),
+        desc="Scraping URLs",
+        unit="url",
+        bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_inv_fmt}{postfix}]",
+    )
     # Iterate through all websites, scrape it and output the title, url and text to a csv file
     rows = []
     with requests.Session(impersonate="chrome") as session:
-        for url in urls:
+        for date, url in pbar:
             try:
                 resp = session.get(url, timeout=(3, 5))
                 if resp.status_code != 200:
@@ -95,7 +110,7 @@ def scrape_text(urls):
                 clean_title = " ".join(title.split())
                 clean_lines = clean_line(doc.text)
                 clean_text = " ".join(clean_lines)
-                rows.append({"title": clean_title, "url": resp.url, "text": clean_text})
+                rows.append({"date": date, "title": clean_title, "url": resp.url, "text": clean_text})
 
             except Exception:
                 continue
@@ -106,10 +121,18 @@ def scrape_text(urls):
     results = results.drop_duplicates(subset=["title"], keep=False)
     return results
 
-def main(file, out_dir="./scraped_texts"):
+def speeches(df):
+    urls = df[['date', 'url']]
+    urls.columns = ['date', 'url']
+    return urls
+
+def main(article, file, out_dir="./scraped_texts"):
     df = pd.read_csv(file)
     name = Path(file).stem
-    urls = filter_data(df)
+    if article == "news":
+        urls = filter_data(df)
+    elif article == "speeches":
+        urls = speeches(df)
     results = scrape_text(urls)
 
     # Only for use to saving the file to a different directory other than scraped_texts
@@ -120,3 +143,13 @@ def main(file, out_dir="./scraped_texts"):
     results.to_csv(save_file, index=False)
     print(f"Saved {len(results)} articles to {save_file}")
     return results
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Scrape article text from a CSV.")
+    parser.add_argument("article", help="Article type: news/speeches")
+    parser.add_argument("file", help="Path to the input CSV file")
+    parser.add_argument("--out-dir", default="./scraped_texts", help="Output folder")
+    # parser.add_argument("--limit", type=int, default=None, help="Max rows to process")
+
+    args = parser.parse_args()
+    main(**vars(args))
