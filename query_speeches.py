@@ -1,10 +1,10 @@
 # Other files
 # from query_speeches import main
-# format : df_speeches = main("MM-DD_YYYY", "MM-DD_YYYY", "person", True)
+# FORMAT : df_speeches = main("MM-DD_YYYY", "MM-DD_YYYY", "person", is_president_ever)
 # df_speeches = main("11-09-2016", "11-03-2020", "Trump", True)
 
 # In terminal:
-# python3 speeches.py start_date end_date person(1 word) president?(True/false)
+# python3 speeches.py start_date end_date person(1 word) president_ever?(True/false)
 # python3 speeches.py 11-09-2016 11-03-2020 Trump True
 
 import argparse
@@ -30,6 +30,8 @@ def get_person_id(session, name_query: str) -> str:
             return opt["value"]
     raise ValueError(f"'{name_query}' not found in Presidents dropdown (try speaker filter instead).")
 
+def _tokens(text: str) -> set[str]:
+    return set("".join(ch if ch.isalnum() else " " for ch in text.lower()).split())
 
 def search_app_speeches(
     start_date: str,            # MM-DD-YYYY, e.g. "08-01-2020"
@@ -37,15 +39,21 @@ def search_app_speeches(
     person_name: str = None,    # e.g. "Biden" or "Trump" (for presidents)
     speaker_filter: str = None, # fallback name filter for non-president candidates
     speeches_only: bool = True,
-    max_pages: int = 20,
+    max_pages: int = 100,
 ) -> pd.DataFrame:
     records = []
     with requests.Session(impersonate="chrome") as session:
         person_id = get_person_id(session, person_name) if person_name else ""
 
-        for page in tqdm(range(max_pages), desc="Searching APP"):
+        target_tokens = _tokens(speaker_filter) if speaker_filter else set()
+        kw_filter = ""
+        if not person_id and speaker_filter:
+            parts = [p.capitalize() for p in speaker_filter.split()]
+            kw_filter = " ".join(dict.fromkeys([parts[0], parts[-1]]))  # e.g. "Hillary Clinton"
+
+        for page in tqdm(range(max_pages), desc="Searching APP", unit="page"):
             params = {
-                "field-keywords": "",
+                "field-keywords": kw_filter,
                 "field-keywords2": "",
                 "field-keywords3": "",
                 "from[date]": start_date,
@@ -54,12 +62,14 @@ def search_app_speeches(
                 "items_per_page": 100,
                 "page": page,
             }
-            resp = session.get(SEARCH_URL, params=params, timeout=10)
-            soup = BeautifulSoup(resp.text, "html.parser")
+            resp = session.get(SEARCH_URL, params=params, timeout=(10, 15))
+            if resp is None or resp.status_code != 200:
+                break
 
+            soup = BeautifulSoup(resp.text, "html.parser")
             rows = soup.select("table.views-table tbody tr")
             if not rows:
-                break   # stop once there are no more result pages
+                break
 
             for row in rows:
                 cols = row.find_all("td")
@@ -73,7 +83,7 @@ def search_app_speeches(
                     continue
 
                 title = link_tag.get_text(strip=True)
-                if speaker_filter and speaker_filter.lower() not in speaker.lower():
+                if target_tokens and not target_tokens.issubset(_tokens(speaker)):
                     continue
                 if speeches_only and not any(w in title.lower() for w in SPEECH_WORDS):
                     continue
@@ -85,13 +95,13 @@ def search_app_speeches(
                     "url": BASE_URL + link_tag["href"],
                 })
 
-            time.sleep(1)
+            time.sleep(1.5)
 
     return pd.DataFrame(records)
 
-def main(start, end, person, president):
+def main(start, end, person, is_president=False):
     # Presidents search
-    if president:
+    if is_president:
         df_links = search_app_speeches(
             start_date=start,   # MM-DD-YYYY
             end_date=end,       # MM-DD-YYYY
@@ -115,9 +125,7 @@ if __name__ == "__main__":
     parser.add_argument("start", help="Start date for querying speeches")
     parser.add_argument("end", help="End date for querying speeches")
     parser.add_argument("person", help="Person for querying speeches")
-    parser.add_argument("president", help="Is the person to query a president? True/False")
-    # parser.add_argument("--out-dir", default="./query_speeches", help="Output folder")
-    # parser.add_argument("--limit", type=int, default=None, help="Max rows to process")
+    parser.add_argument("is_president", help="Is the person to query a president? True/False")
 
     args = parser.parse_args()
     main(**vars(args))
