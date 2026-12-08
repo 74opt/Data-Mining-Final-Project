@@ -121,27 +121,32 @@ def scrape_text(urls):
     results = results.drop_duplicates(subset=["title"], keep=False)
     return results
 
-def speeches(df):
-    urls = df[['date', 'url']]
-    urls.columns = ['date', 'url']
-    return urls
+# def speeches(df):
+#     urls = df[['date', 'url']]
+#     urls.columns = ['date', 'url']
+#     return urls
+
+def save_text(file, name=None, out_dir="./scraped_texts"):
+    out_path = Path(out_dir)
+    # Only for use to saving the file to a different directory other than scraped_texts
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    save_file = out_path / f"{name or Path(file).stem}_scraped.csv"
+    file.to_csv(save_file, index=False)
+    print(f"Saved {len(file)} articles to {save_file}")
 
 def main(article, file, out_dir="./scraped_texts"):
     df = pd.read_csv(file)
-    name = Path(file).stem
     if article == "news":
         urls = filter_data(df)
     elif article == "speeches":
-        urls = speeches(df)
+        urls = df[['date', 'url']]
+        # urls.columns = ['date', 'url']
     results = scrape_text(urls)
 
-    # Only for use to saving the file to a different directory other than scraped_texts
-    out_path = Path(out_dir)
-    out_path.mkdir(parents=True, exist_ok=True)
+    name = Path(file).stem
+    save_text(results, name, out_dir)
 
-    save_file = out_path / f"{name}_scraped.csv"
-    results.to_csv(save_file, index=False)
-    print(f"Saved {len(results)} articles to {save_file}")
     return results
 
 if __name__ == "__main__":
