@@ -34,8 +34,8 @@ JUNK_PHRASES = (
 
 END_PHRASES = (
     "suggested Reading",            "support from readers",         "stay informed and connected",
-    "copy article link",            "most popular\s+articles",      "videos sponsored by:",
-    "sign up for our\s+\w+\s+newsletter",                           "subscribe to\s+the\s+",
+    "copy article link",            "most popular articles",        "videos sponsored by:",
+    "sign up for our newsletter",   "subscribe to the",
 )
 
 GENERIC_PATHS = {"", "home", "index", "index.html", "news", "404", "error"}

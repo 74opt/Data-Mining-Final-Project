@@ -7,6 +7,14 @@
 # python3 speeches.py start_date end_date person(1 word) president_ever?(True/false)
 # python3 speeches.py 11-09-2016 11-03-2020 Trump True
 
+# election dates
+# November 6, 2012
+# November 8, 2016      11-07-2012 11-08-2016   Donald Trump + Hillary Clinton
+# November 3, 2020      11-09-2016 11-03-2020   Joe Biden + Donald Trump
+# November 5, 2024      11-04-2020 11-05-2024   Donald Trump + Kamala Harris
+
+
+
 import argparse
 import time
 import pandas as pd
@@ -28,7 +36,8 @@ def get_person_id(session, name_query: str) -> str:
     for opt in select.find_all("option"):
         if name_query.lower() in opt.get_text(strip=True).lower():
             return opt["value"]
-    raise ValueError(f"'{name_query}' not found in Presidents dropdown (try speaker filter instead).")
+    # raise ValueError(f"'{name_query}' not found in Presidents dropdown (try speaker filter instead).")
+    return ""
 
 def _tokens(text: str) -> set[str]:
     return set("".join(ch if ch.isalnum() else " " for ch in text.lower()).split())
@@ -43,13 +52,14 @@ def search_app_speeches(
 ) -> pd.DataFrame:
     records = []
     with requests.Session(impersonate="chrome") as session:
-        person_id = get_person_id(session, person_name) if person_name else ""
+        if person_name:
+            person_id = get_person_id(session, person_name) if person_name else ""
 
         target_tokens = _tokens(speaker_filter) if speaker_filter else set()
         kw_filter = ""
         if not person_id and speaker_filter:
             parts = [p.capitalize() for p in speaker_filter.split()]
-            kw_filter = " ".join(dict.fromkeys([parts[0], parts[-1]]))  # e.g. "Hillary Clinton"
+            kw_filter = " ".join(dict.fromkeys([parts[0], parts[-1]]))
 
         for page in tqdm(range(max_pages), desc="Searching APP", unit="page"):
             params = {
