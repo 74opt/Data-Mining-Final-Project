@@ -55,6 +55,46 @@ def filter_data(df):
     urls.columns = ['date', 'url']
     return urls
 
+def find_url_and_date_cols(df):
+    url_col = None
+    date_col = None
+
+    # 1. Check column names for URL words (catches SOURCELINK, Speech_URL, etc.)
+    for col in df.columns:
+        if any(word in str(col).lower() for word in ("url", "link", "href", "uri")):
+            url_col = col
+            break
+
+    # 2. Check the first 10 rows of each column to find dates (and URLs if step 1 missed)
+    for col in df.columns:
+        if col == url_col:
+            continue
+
+        sample = df[col].dropna().head(10)
+        if sample.empty:
+            continue
+
+        # Backup URL check: do at least 80% of sample cells start with http or www?
+        if url_col is None:
+            text = sample.astype(str).str.strip().str.lower()
+            if text.str.startswith(("http://", "https://", "www.")).mean() >= 0.8:
+                url_col = col
+                continue
+
+        # Date check: skip pure numbers, then test if at least 80% parse as valid dates
+        if date_col is None and not pd.api.types.is_numeric_dtype(df[col]):
+            dates = pd.to_datetime(sample.astype(str), errors="coerce", format="mixed")
+            if dates.notna().mean() >= 0.8:
+                date_col = col
+
+        if url_col and date_col:
+            break
+
+    if url_col is None:
+        raise ValueError(f"Could not find a URL column in: {list(df.columns)}")
+
+    return url_col, date_col
+
 def clean_line(lines):
     clean_lines = []
     for line in lines.splitlines():
@@ -66,11 +106,14 @@ def clean_line(lines):
         clean_lines.append(line)
     return clean_lines
 
+def scrape_text(df):
+    url_col, date_col = find_url_and_date_cols(df)
+    urls = df[url_col]
+    dates = df[date_col] if date_col is not None else [None] * len(df)
 
-def scrape_text(urls):
     pbar = tqdm(
-        zip(urls['date'], urls['url']),
-        total=len(urls),
+        zip(dates, urls),
+        total=len(df),
         desc="Scraping URLs",
         unit="url",
         bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_inv_fmt}{postfix}]",
